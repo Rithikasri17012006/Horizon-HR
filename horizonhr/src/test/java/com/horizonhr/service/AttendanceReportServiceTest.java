@@ -73,4 +73,9 @@ class AttendanceReportServiceTest {
         assertThrows(IllegalArgumentException.class,
                 () -> reportService.getTeamAttendance(" ", employees));
     }
+    @Test
+void shouldRejectNullEmployeeList() {
+    assertThrows(IllegalArgumentException.class,
+            () -> reportService.getTeamAttendance("M001", null));
+}
 }
