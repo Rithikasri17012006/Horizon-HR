@@ -4,7 +4,8 @@ import com.horizonhr.data.CsvSeedDataLoader;
 import com.horizonhr.repository.*;
 import com.horizonhr.service.*;
 import com.horizonhr.Stratergy.LeaveDayCalculator;
-
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -50,7 +51,16 @@ public LeaveDayCalculator leaveDayCalculator() {
         return days;
     };
 }
+@Bean(destroyMethod = "shutdown")
+public ExecutorService notificationExecutor() {
+    return Executors.newFixedThreadPool(3);
+}
 
+@Bean
+public NotificationService notificationService(
+        ExecutorService notificationExecutor) {
+    return new NotificationService(notificationExecutor);
+}
     @Bean
     public HolidayService holidayService(
             HolidayRepository repository) {
