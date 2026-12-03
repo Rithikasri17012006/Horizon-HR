@@ -25,7 +25,7 @@ public class Student {
      // NEW FEATURE
     public void displayResult() {
         if (marks >= 50) {
-            System.out.println("Result: PASS");
+           System.out.println("Result: STUDENT PASSED");
         } else {
             System.out.println("Result: FAIL");
         }
