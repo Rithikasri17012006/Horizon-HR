@@ -22,7 +22,14 @@ public class Student {
         System.out.println("Student Name: " + name);
         System.out.println("Marks: " + marks);
     }
-
+     // NEW FEATURE
+    public void displayResult() {
+        if (marks >= 50) {
+            System.out.println("Result: PASS");
+        } else {
+            System.out.println("Result: FAIL");
+        }
+    }
     public static void main(String[] args) {
 
         Student student = new Student(101, "Arun", 85);
