@@ -21,4 +21,10 @@ class EmployeeRepositoryTest {
                 repository.findById("E001").orElseThrow().getName()
         );
     }
+    @Test
+void shouldReturnEmptyOptionalWhenEmployeeDoesNotExist() {
+    EmployeeRepository repository = new EmployeeRepository();
+
+    assertTrue(repository.findById("E999").isEmpty());
+}
 }
