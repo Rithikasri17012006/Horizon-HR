@@ -1,5 +1,5 @@
 package com.horizonhr.controller;
-
+import com.horizonhr.model.LeaveStatus;
 import com.horizonhr.model.LeaveRequest;
 import com.horizonhr.service.LeaveService;
 
@@ -39,7 +39,7 @@ public class LeaveController {
                 application.startDate(),
                 application.endDate(),
                 application.leaveType(),
-                "PENDING",
+                LeaveStatus.PENDING,
                 application.reason()
         );
 

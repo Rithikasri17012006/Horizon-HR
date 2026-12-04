@@ -10,11 +10,11 @@ public class Attendance {
     private LocalDate date;
     private LocalTime checkInTime;
     private LocalTime checkOutTime;
-    private String status;
+    private AttendanceStatus status;
 
     public Attendance(String attendanceId, String employeeId,
                       LocalDate date, LocalTime checkInTime,
-                      LocalTime checkOutTime, String status) {
+                      LocalTime checkOutTime, AttendanceStatus status) {
         this.attendanceId = attendanceId;
         this.employeeId = employeeId;
         this.date = date;
@@ -43,7 +43,7 @@ public class Attendance {
         return checkOutTime;
     }
 
-    public String getStatus() {
+    public AttendanceStatus getStatus() {
         return status;
     }
 }

@@ -1,3 +1,4 @@
+
 package com.horizonhr.model;
 
 import java.time.LocalDate;
@@ -9,12 +10,12 @@ public class LeaveRequest {
     private final LocalDate startDate;
     private final LocalDate endDate;
     private final String leaveType;
-    private String status;
+    private LeaveStatus status;
     private final String reason;
 
     public LeaveRequest(String requestId, String employeeId,
                         LocalDate startDate, LocalDate endDate,
-                        String leaveType, String status, String reason) {
+                        String leaveType, LeaveStatus status, String reason) {
 
         if (startDate == null || endDate == null
                 || endDate.isBefore(startDate)) {
@@ -23,6 +24,10 @@ public class LeaveRequest {
 
         if (employeeId == null || employeeId.isBlank()) {
             throw new InvalidLeaveRequestException("Employee ID is required");
+        }
+
+        if (status == null) {
+            throw new InvalidLeaveRequestException("Leave status is required");
         }
 
         this.requestId = requestId;
@@ -39,10 +44,13 @@ public class LeaveRequest {
     public LocalDate getStartDate() { return startDate; }
     public LocalDate getEndDate() { return endDate; }
     public String getLeaveType() { return leaveType; }
-    public String getStatus() { return status; }
+    public LeaveStatus getStatus() { return status; }
     public String getReason() { return reason; }
 
-    public void setStatus(String status) {
+    public void setStatus(LeaveStatus status) {
+        if (status == null) {
+            throw new InvalidLeaveRequestException("Leave status is required");
+        }
         this.status = status;
     }
 }

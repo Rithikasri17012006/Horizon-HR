@@ -1,5 +1,5 @@
 package com.horizonhr.service;
-
+import com.horizonhr.model.AttendanceStatus;
 import com.horizonhr.model.Attendance;
 import com.horizonhr.model.Employee;
 import com.horizonhr.repository.AttendanceRepository;
@@ -34,17 +34,17 @@ class AttendanceReportServiceTest {
 
         attendanceRepository.save(new Attendance(
                 "A001", "E001", LocalDate.of(2026, 10, 31),
-                LocalTime.of(9, 0), LocalTime.of(17, 0), "PRESENT"
+                LocalTime.of(9, 0), LocalTime.of(17, 0), AttendanceStatus.PRESENT
         ));
 
         attendanceRepository.save(new Attendance(
                 "A002", "E002", LocalDate.of(2026, 10, 31),
-                LocalTime.of(9, 15), LocalTime.of(17, 10), "PRESENT"
+                LocalTime.of(9, 15), LocalTime.of(17, 10), AttendanceStatus.PRESENT
         ));
 
         attendanceRepository.save(new Attendance(
                 "A003", "E003", LocalDate.of(2026, 10, 31),
-                LocalTime.of(9, 5), LocalTime.of(17, 5), "PRESENT"
+                LocalTime.of(9, 5), LocalTime.of(17, 5), AttendanceStatus.PRESENT
         ));
     }
 

@@ -34,9 +34,15 @@ public class NotificationService {
                                         "Recipient and message are required");
                             }
 
-                            System.out.println(
-                                    "Notification prepared for "
-                                            + recipient + ": " + message);
+                            String notification = """
+                                    HorizonHR Notification
+                                    ----------------------
+                                    Recipient: %s
+                                    Message: %s
+                                    ----------------------
+                                    """.formatted(recipient, message);
+
+                            System.out.println(notification);
 
                             return "Prepared for " + recipient;
 
