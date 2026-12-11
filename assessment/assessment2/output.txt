@@ -1,0 +1,201 @@
+ASSESSMENT 2 ONLINE COURSE ENROLLMENT AND ANALYTICS MANAGEMENT Expected
+Output (PostgreSQL)
+
+Note: PostgreSQL/pgAdmin formatting may differ slightly depending on the
+Results grid and display settings. The values and rows below are the
+expected query results.
+
+1.  WHERE – Students from CSE
+
+  ----------------------------------------------------------------------------
+  student_id   student_name   department   email              admission_date
+  ------------ -------------- ------------ ------------------ ----------------
+  1            Arun           CSE          arun@gmail.com     2025-06-10
+
+  4            Divya          CSE          divya@gmail.com    2025-06-18
+
+  7            Vikram         CSE          vikram@gmail.com   2025-06-25
+
+  10           Meena          CSE          meena@gmail.com    2025-07-01
+  ----------------------------------------------------------------------------
+
+(4 rows)
+
+2.  BETWEEN – Courses with fees between ₹5,000 and ₹20,000
+
+  course_id   course_name           category         course_fee
+  ----------- --------------------- ---------------- ------------
+  101         Java Programming      Programming      8000.00
+  102         Python Development    Programming      10000.00
+  103         Database Management   Database         6000.00
+  104         Web Development       Web Technology   15000.00
+  105         Data Science          Analytics        20000.00
+
+(5 rows)
+
+3.  INNER JOIN – Students enrolled in multiple courses
+
+  student_id   student_name   course_name
+  ------------ -------------- ---------------------
+  1            Arun           Java Programming
+  1            Arun           Python Development
+  2            Priya          Java Programming
+  2            Priya          Database Management
+  3            Karthik        Python Development
+  3            Karthik        Web Development
+  4            Divya          Java Programming
+  4            Divya          Data Science
+  5            Rahul          Python Development
+  5            Rahul          Database Management
+  9            Rohan          Database Management
+  9            Rohan          Data Science
+
+(12 rows)
+
+4.  LEFT JOIN – All students including those not enrolled
+
+  student_id   student_name   course_name
+  ------------ -------------- ---------------------
+  1            Arun           Java Programming
+  1            Arun           Python Development
+  2            Priya          Java Programming
+  2            Priya          Database Management
+  3            Karthik        Python Development
+  3            Karthik        Web Development
+  4            Divya          Java Programming
+  4            Divya          Data Science
+  5            Rahul          Python Development
+  5            Rahul          Database Management
+  6            Sneha          Web Development
+  7            Vikram         Java Programming
+  8            Ananya         Python Development
+  9            Rohan          Database Management
+  9            Rohan          Data Science
+  10           Meena          NULL
+
+(16 rows)
+
+5.  GROUP BY – Course-wise enrollment report
+
+  course_name           total_enrollments
+  --------------------- -------------------
+  Java Programming      4
+  Python Development    4
+  Database Management   3
+  Web Development       2
+  Data Science          2
+
+(5 rows)
+
+Note: Java and Python may appear in either order because both have 4
+enrollments.
+
+6.  HAVING – Courses with more than 3 enrollments
+
+  course_name          total_enrollments
+  -------------------- -------------------
+  Java Programming     4
+  Python Development   4
+
+(2 rows)
+
+Note: The order of these two rows is not guaranteed because the query
+has no ORDER BY clause.
+
+7.  SUM – Total revenue from successful payments
+
+total_revenue
+
+109000.00 (1 row)
+
+8.  VIEW – StudentCoursePaymentView
+
+  ------------------------------------------------------------------------
+  student_name   course_name            enrollment_date   payment_status
+  -------------- ---------------------- ----------------- ----------------
+  Arun           Java Programming       2026-01-05        Successful
+
+  Arun           Python Development     2026-01-06        Pending
+
+  Priya          Java Programming       2026-01-07        Successful
+
+  Priya          Database Management    2026-01-08        Successful
+
+  Karthik        Python Development     2026-01-09        Failed
+
+  Karthik        Web Development        2026-01-10        Pending
+
+  Divya          Java Programming       2026-01-11        Successful
+
+  Divya          Data Science           2026-01-12        Successful
+
+  Rahul          Python Development     2026-01-13        Pending
+
+  Rahul          Database Management    2026-01-14        Successful
+
+  Sneha          Web Development        2026-01-15        Successful
+
+  Vikram         Java Programming       2026-01-16        Successful
+
+  Ananya         Python Development     2026-01-17        Successful
+
+  Rohan          Database Management    2026-01-18        Failed
+
+  Rohan          Data Science           2026-01-19        Successful
+  ------------------------------------------------------------------------
+
+(15 rows)
+
+9.  INDEX – Search enrollments for student_id = 1
+
+  enrollment_id   student_id   course_id   enrollment_date   status
+  --------------- ------------ ----------- ----------------- -----------
+  1               1            101         2026-01-05        Completed
+  2               1            102         2026-01-06        Enrolled
+
+(2 rows)
+
+The CREATE INDEX statement itself completes successfully. PostgreSQL may
+choose not to use the index for this small table; the SELECT result
+remains as shown.
+
+10. COMMIT – Verify committed student
+
+  ----------------------------------------------------------------------------
+  student_id   student_name   department   email              admission_date
+  ------------ -------------- ------------ ------------------ ----------------
+  11           TestCommit     CSE          commit@gmail.com   2026-02-01
+
+  ----------------------------------------------------------------------------
+
+(1 row)
+
+11. ROLLBACK – Verify rolled-back student
+
+  student_id   student_name   department   email   admission_date
+  ------------ -------------- ------------ ------- ----------------
+
+(0 rows)
+
+The INSERT for student_id 12 was rolled back, so no record is returned.
+
+12. INCOMPLETE PAYMENTS – Pending, failed, or missing payments
+
+  student_id   student_name   course_name           payment_status
+  ------------ -------------- --------------------- ----------------
+  1            Arun           Python Development    Pending
+  3            Karthik        Python Development    Failed
+  3            Karthik        Web Development       Pending
+  5            Rahul          Python Development    Pending
+  9            Rohan          Database Management   Failed
+
+(5 rows)
+
+13. INSERT COUNTS
+
+Student: 10 initial records + 1 committed record = 11 records Course: 5
+records Enrollment: 15 records Payment: 15 records
+
+Student Meena (student_id 10) has no enrollment. The LEFT JOIN displays
+her with NULL course_name. The incomplete-payment query reports five
+enrollment records with Pending or Failed payments.

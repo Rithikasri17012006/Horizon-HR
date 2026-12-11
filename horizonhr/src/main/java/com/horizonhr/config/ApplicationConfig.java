@@ -1,9 +1,19 @@
+
 package com.horizonhr.config;
 
-import com.horizonhr.data.CsvSeedDataLoader;
-import com.horizonhr.repository.*;
-import com.horizonhr.service.*;
-import com.horizonhr.Stratergy.LeaveDayCalculator;
+import com.horizonhr.repository.AttendanceRepository;
+import com.horizonhr.repository.EmployeeRepository;
+import com.horizonhr.repository.HolidayRepository;
+import com.horizonhr.repository.LeaveRequestRepository;
+
+import com.horizonhr.service.AttendanceReportService;
+import com.horizonhr.service.HolidayService;
+import com.horizonhr.service.LeaveService;
+import com.horizonhr.service.NotificationService;
+
+import com.horizonhr.strategy.LeaveDayCalculator;
+import com.horizonhr.strategy.WeekdayLeaveDayCalculator;
+
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -14,56 +24,28 @@ import org.springframework.context.annotation.Configuration;
 public class ApplicationConfig {
 
     @Bean
-    public EmployeeRepository employeeRepository() {
-        EmployeeRepository repository = new EmployeeRepository();
-        CsvSeedDataLoader.loadEmployees(repository);
-        return repository;
-    }
-
-    @Bean
-    public AttendanceRepository attendanceRepository() {
-        return new AttendanceRepository();
-    }
-
-    @Bean
     public HolidayRepository holidayRepository() {
         return new HolidayRepository();
     }
 
     @Bean
-    public LeaveRequestRepository leaveRequestRepository() {
-        return new LeaveRequestRepository();
+    public LeaveDayCalculator leaveDayCalculator() {
+        return new WeekdayLeaveDayCalculator();
+    }
+
+    @Bean(destroyMethod = "shutdown")
+    public ExecutorService notificationExecutor() {
+        return Executors.newFixedThreadPool(3);
     }
 
     @Bean
-public LeaveDayCalculator leaveDayCalculator() {
-    return (startDate, endDate) -> {
-        if (startDate == null || endDate == null || endDate.isBefore(startDate)) {
-            throw new IllegalArgumentException("Invalid leave dates");
-        }
+    public NotificationService notificationService(
+            ExecutorService notificationExecutor) {
+        return new NotificationService(notificationExecutor);
+    }
 
-        long days = 0;
-        for (var date = startDate; !date.isAfter(endDate); date = date.plusDays(1)) {
-            if (date.getDayOfWeek().getValue() < 6) {
-                days++;
-            }
-        }
-        return days;
-    };
-}
-@Bean(destroyMethod = "shutdown")
-public ExecutorService notificationExecutor() {
-    return Executors.newFixedThreadPool(3);
-}
-
-@Bean
-public NotificationService notificationService(
-        ExecutorService notificationExecutor) {
-    return new NotificationService(notificationExecutor);
-}
     @Bean
-    public HolidayService holidayService(
-            HolidayRepository repository) {
+    public HolidayService holidayService(HolidayRepository repository) {
         return new HolidayService(repository);
     }
 

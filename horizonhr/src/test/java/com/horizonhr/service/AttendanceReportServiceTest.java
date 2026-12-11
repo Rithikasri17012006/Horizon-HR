@@ -1,68 +1,82 @@
+
 package com.horizonhr.service;
-import com.horizonhr.model.AttendanceStatus;
-import com.horizonhr.model.Attendance;
-import com.horizonhr.model.Employee;
+import org.mockito.Mockito;
+import com.horizonhr.dto.AttendanceDTO;
+import com.horizonhr.entity.AttendanceEntity;
+import com.horizonhr.entity.EmployeeEntity;
+import com.horizonhr.enums.AttendanceStatus;
 import com.horizonhr.repository.AttendanceRepository;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.when;
 
+@ExtendWith(MockitoExtension.class)
 class AttendanceReportServiceTest {
 
-    private AttendanceReportService reportService;
+    @Mock
     private AttendanceRepository attendanceRepository;
-    private List<Employee> employees;
+
+    private AttendanceReportService reportService;
+    private List<EmployeeEntity> employees;
 
     @BeforeEach
     void setUp() {
-        attendanceRepository = new AttendanceRepository();
         reportService = new AttendanceReportService(attendanceRepository);
 
         employees = List.of(
-                new Employee("E001", "Arun", "arun@example.com",
+                new EmployeeEntity("E001", "Arun", "arun@example.com",
                         "Engineering", "M001", "EMPLOYEE"),
-                new Employee("E002", "Priya", "priya@example.com",
+                new EmployeeEntity("E002", "Priya", "priya@example.com",
                         "Engineering", "M001", "EMPLOYEE"),
-                new Employee("E003", "Kavin", "kavin@example.com",
+                new EmployeeEntity("E003", "Kavin", "kavin@example.com",
                         "Finance", "M002", "EMPLOYEE")
         );
 
-        attendanceRepository.save(new Attendance(
-                "A001", "E001", LocalDate.of(2026, 10, 31),
-                LocalTime.of(9, 0), LocalTime.of(17, 0), AttendanceStatus.PRESENT
-        ));
-
-        attendanceRepository.save(new Attendance(
-                "A002", "E002", LocalDate.of(2026, 10, 31),
-                LocalTime.of(9, 15), LocalTime.of(17, 10), AttendanceStatus.PRESENT
-        ));
-
-        attendanceRepository.save(new Attendance(
-                "A003", "E003", LocalDate.of(2026, 10, 31),
-                LocalTime.of(9, 5), LocalTime.of(17, 5), AttendanceStatus.PRESENT
+        Mockito.lenient().when(attendanceRepository.findAll()).thenReturn(List.of(
+                new AttendanceEntity(
+                        "A001", "E001", LocalDate.of(2026, 10, 31),
+                        LocalTime.of(9, 0), LocalTime.of(17, 0),
+                        AttendanceStatus.PRESENT
+                ),
+                new AttendanceEntity(
+                        "A002", "E002", LocalDate.of(2026, 10, 31),
+                        LocalTime.of(9, 15), LocalTime.of(17, 10),
+                        AttendanceStatus.PRESENT
+                ),
+                new AttendanceEntity(
+                        "A003", "E003", LocalDate.of(2026, 10, 31),
+                        LocalTime.of(9, 5), LocalTime.of(17, 5),
+                        AttendanceStatus.PRESENT
+                )
         ));
     }
 
     @Test
     void shouldReturnOnlyManagersTeamAttendance() {
-        List<Attendance> result =
+        List<AttendanceDTO> result =
                 reportService.getTeamAttendance("M001", employees);
 
         assertEquals(2, result.size());
 
         assertTrue(result.stream()
-                .allMatch(a -> a.getEmployeeId().equals("E001")
-                        || a.getEmployeeId().equals("E002")));
+                .allMatch(a -> a.employeeId().equals("E001")
+                        || a.employeeId().equals("E002")));
     }
 
     @Test
     void shouldReturnEmptyListWhenManagerHasNoTeam() {
-        List<Attendance> result =
+        List<AttendanceDTO> result =
                 reportService.getTeamAttendance("M999", employees);
 
         assertTrue(result.isEmpty());
@@ -73,9 +87,10 @@ class AttendanceReportServiceTest {
         assertThrows(IllegalArgumentException.class,
                 () -> reportService.getTeamAttendance(" ", employees));
     }
+
     @Test
-void shouldRejectNullEmployeeList() {
-    assertThrows(IllegalArgumentException.class,
-            () -> reportService.getTeamAttendance("M001", null));
-}
+    void shouldRejectNullEmployeeList() {
+        assertThrows(IllegalArgumentException.class,
+                () -> reportService.getTeamAttendance("M001", null));
+    }
 }

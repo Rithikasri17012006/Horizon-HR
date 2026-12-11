@@ -3,8 +3,8 @@ package com.horizonhr.config;
 import com.horizonhr.data.CsvSeedDataLoader;
 import com.horizonhr.repository.*;
 import com.horizonhr.service.*;
-import com.horizonhr.Stratergy.LeaveDayCalculator;
-import com.horizonhr.Stratergy.WeekdayLeaveDayCalculator;
+import com.horizonhr.strategy.LeaveDayCalculator;
+import com.horizonhr.strategy.WeekdayLeaveDayCalculator;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

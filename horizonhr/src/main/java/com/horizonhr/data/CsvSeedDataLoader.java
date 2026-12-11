@@ -1,7 +1,7 @@
 
 package com.horizonhr.data;
 
-import com.horizonhr.model.Employee;
+import com.horizonhr.entity.EmployeeEntity;
 import com.horizonhr.repository.EmployeeRepository;
 
 import java.io.BufferedReader;
@@ -28,7 +28,7 @@ public class CsvSeedDataLoader {
             boolean header = true;
 
             while ((line = reader.readLine()) != null) {
-                
+
                 if (header) {
                     header = false;
                     continue;
@@ -45,21 +45,23 @@ public class CsvSeedDataLoader {
                             "Expected 6 columns in employee CSV: " + line);
                 }
 
-                Employee employee = new Employee(
+                String managerId = fields[4].trim();
+
+                EmployeeEntity employee = new EmployeeEntity(
                         fields[0].trim(),
                         fields[1].trim(),
                         fields[2].trim(),
                         fields[3].trim(),
-                        fields[4].trim(),
+                        managerId.isBlank() ? null : managerId,
                         fields[5].trim()
                 );
 
                 repository.save(employee);
             }
+
         } catch (IOException exception) {
             throw new IllegalStateException(
                     "Could not load employee seed data", exception);
         }
     }
 }
-

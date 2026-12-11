@@ -1,6 +1,6 @@
 package com.horizonhr.service;
 
-import com.horizonhr.model.Holiday;
+import com.horizonhr.calender.Holiday;
 import com.horizonhr.repository.HolidayRepository;
 
 import java.util.List;

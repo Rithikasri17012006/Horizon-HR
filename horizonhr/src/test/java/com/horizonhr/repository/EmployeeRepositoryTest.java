@@ -1,30 +1,42 @@
 
 package com.horizonhr.repository;
 
-import com.horizonhr.data.CsvSeedDataLoader;
+import com.horizonhr.entity.EmployeeEntity;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@SpringBootTest
+@Transactional
 class EmployeeRepositoryTest {
 
+    @Autowired
+    private EmployeeRepository employeeRepository;
+
     @Test
-    void shouldLoadEmployeesFromCsv() {
-        EmployeeRepository repository = new EmployeeRepository();
+    void shouldSaveAndFindEmployee() {
 
-        CsvSeedDataLoader.loadEmployees(repository);
-
-        assertEquals(4, repository.findAll().size());
-        assertTrue(repository.existsById("E001"));
-        assertEquals(
-                "Arun",
-                repository.findById("E001").orElseThrow().getName()
+        EmployeeEntity employee = new EmployeeEntity(
+                "TST999",
+                "Test Employee",
+                "test999@example.com",
+                "Testing",
+                null,
+                "EMPLOYEE"
         );
-    }
-    @Test
-void shouldReturnEmptyOptionalWhenEmployeeDoesNotExist() {
-    EmployeeRepository repository = new EmployeeRepository();
 
-    assertTrue(repository.findById("E999").isEmpty());
-}
+        employeeRepository.save(employee);
+
+        assertTrue(employeeRepository.existsById("TST999"));
+
+        EmployeeEntity saved = employeeRepository
+                .findById("TST999")
+                .orElseThrow();
+
+        assertEquals("Test Employee", saved.getName());
+        assertEquals("test999@example.com", saved.getEmail());
+    }
 }

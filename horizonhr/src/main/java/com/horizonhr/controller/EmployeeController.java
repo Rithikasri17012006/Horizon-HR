@@ -1,9 +1,12 @@
+
 package com.horizonhr.controller;
 
-import com.horizonhr.model.Employee;
+import com.horizonhr.dto.EmployeeDTO;
+import com.horizonhr.entity.EmployeeEntity;
 import com.horizonhr.repository.EmployeeRepository;
 
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -17,14 +20,30 @@ public class EmployeeController {
     }
 
     @GetMapping
-    public List<Employee> getAllEmployees() {
-        return employeeRepository.findAll();
+    public List<EmployeeDTO> getAllEmployees() {
+        return employeeRepository.findAll()
+                .stream()
+                .map(this::toDTO)
+                .toList();
     }
 
     @GetMapping("/{id}")
-    public Employee getEmployee(@PathVariable String id) {
-        return employeeRepository.findById(id)
+    public EmployeeDTO getEmployee(@PathVariable String id) {
+        EmployeeEntity employee = employeeRepository.findById(id)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Employee not found"));
+
+        return toDTO(employee);
+    }
+
+    private EmployeeDTO toDTO(EmployeeEntity employee) {
+        return new EmployeeDTO(
+                employee.getEmployeeId(),
+                employee.getName(),
+                employee.getEmail(),
+                employee.getDepartment(),
+                employee.getReportingManager(),
+                employee.getRole()
+        );
     }
 }

@@ -1,6 +1,6 @@
 package com.horizonhr.service;
 
-import com.horizonhr.model.Holiday;
+import com.horizonhr.calender.Holiday;
 import com.horizonhr.repository.HolidayRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

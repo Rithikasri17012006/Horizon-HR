@@ -1,4 +1,4 @@
-package com.horizonhr.model;
+package com.horizonhr.calender;
 
 import java.time.LocalDate;
 

@@ -4,7 +4,7 @@ import com.horizonhr.model.Employee;
 import com.horizonhr.model.LeaveRequest;
 import com.horizonhr.repository.EmployeeRepository;
 import com.horizonhr.repository.LeaveRequestRepository;
-import com.horizonhr.Stratergy.LeaveDayCalculator;
+import com.horizonhr.strategy.LeaveDayCalculator;
 
 import java.util.List;
 

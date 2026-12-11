@@ -1,6 +1,8 @@
+
 package com.horizonhr.controller;
-import com.horizonhr.model.LeaveStatus;
-import com.horizonhr.model.LeaveRequest;
+
+import com.horizonhr.dto.LeaveRequestDTO;
+import com.horizonhr.enums.LeaveStatus;
 import com.horizonhr.service.LeaveService;
 
 import org.springframework.http.HttpStatus;
@@ -30,11 +32,17 @@ public class LeaveController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public LeaveRequest applyForLeave(
+    public LeaveRequestDTO applyForLeave(
             @RequestBody LeaveApplication application) {
 
-        LeaveRequest request = new LeaveRequest(
-                UUID.randomUUID().toString(),
+        // Database column allows VARCHAR(20).
+        String requestId = UUID.randomUUID()
+                .toString()
+                .replace("-", "")
+                .substring(0, 20);
+
+        LeaveRequestDTO request = new LeaveRequestDTO(
+                requestId,
                 application.employeeId(),
                 application.startDate(),
                 application.endDate(),
@@ -47,7 +55,7 @@ public class LeaveController {
     }
 
     @GetMapping
-    public List<LeaveRequest> getAllLeaveRequests() {
+    public List<LeaveRequestDTO> getAllLeaveRequests() {
         return leaveService.getAllLeaveRequests();
     }
 }

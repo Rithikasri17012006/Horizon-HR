@@ -1,11 +1,9 @@
+
 package com.horizonhr.repository;
 
-import com.horizonhr.model.Attendance;
+import com.horizonhr.entity.AttendanceEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public class AttendanceRepository
-        extends InMemoryRepository<Attendance, String> {
-
-    public AttendanceRepository() {
-        super(Attendance::getAttendanceId);
-    }
+public interface AttendanceRepository
+        extends JpaRepository<AttendanceEntity, String> {
 }

@@ -1,11 +1,9 @@
+
 package com.horizonhr.repository;
 
-import com.horizonhr.model.LeaveRequest;
+import com.horizonhr.entity.LeaveRequestEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public class LeaveRequestRepository
-        extends InMemoryRepository<LeaveRequest, String> {
-
-    public LeaveRequestRepository() {
-        super(LeaveRequest::getRequestId);
-    }
+public interface LeaveRequestRepository
+        extends JpaRepository<LeaveRequestEntity, String> {
 }

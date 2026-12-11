@@ -1,5 +1,5 @@
 
-package com.horizonhr.Stratergy;
+package com.horizonhr.strategy;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;

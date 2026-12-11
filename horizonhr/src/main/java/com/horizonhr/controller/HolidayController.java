@@ -1,6 +1,6 @@
 package com.horizonhr.controller;
 
-import com.horizonhr.model.Holiday;
+import com.horizonhr.calender.Holiday;
 import com.horizonhr.service.HolidayService;
 
 import org.springframework.http.HttpStatus;

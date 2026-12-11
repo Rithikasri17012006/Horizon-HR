@@ -1,12 +1,9 @@
 
 package com.horizonhr.repository;
 
-import com.horizonhr.model.Employee;
+import com.horizonhr.entity.EmployeeEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public class EmployeeRepository
-        extends InMemoryRepository<Employee, String> {
-
-    public EmployeeRepository() {
-        super(Employee::getEmployeeId);
-    }
+public interface EmployeeRepository
+        extends JpaRepository<EmployeeEntity, String> {
 }

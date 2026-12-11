@@ -1,6 +1,6 @@
 package com.horizonhr.repository;
 
-import com.horizonhr.model.Holiday;
+import com.horizonhr.calender.Holiday;
 
 public class HolidayRepository
         extends InMemoryRepository<Holiday, String> {

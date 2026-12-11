@@ -99,7 +99,7 @@ CREATE TABLE IF NOT EXISTS leave_request (
     CHECK (status IN ('PENDING', 'APPROVED', 'REJECTED')),
 
     CONSTRAINT chk_leave_reason
-    CHECK (reason IS NULL OR LENGTH(TRIM(reason)) > 0)
+    CHECK (reason IS NULL OR LENGTH(TRIM(reason)) > 0),
     CONSTRAINT ex_leave_no_overlap
     EXCLUDE USING gist (
                            employee_id WITH =,

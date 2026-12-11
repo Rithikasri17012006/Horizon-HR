@@ -1,5 +1,5 @@
 
-package com.horizonhr.model;
+package com.horizonhr.enums;
 
 public enum AttendanceStatus {
 

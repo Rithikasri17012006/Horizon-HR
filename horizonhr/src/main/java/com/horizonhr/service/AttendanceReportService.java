@@ -1,7 +1,9 @@
+
 package com.horizonhr.service;
 
-import com.horizonhr.model.Attendance;
-import com.horizonhr.model.Employee;
+import com.horizonhr.dto.AttendanceDTO;
+import com.horizonhr.entity.AttendanceEntity;
+import com.horizonhr.entity.EmployeeEntity;
 import com.horizonhr.repository.AttendanceRepository;
 
 import java.util.List;
@@ -17,27 +19,41 @@ public class AttendanceReportService {
         this.attendanceRepository = attendanceRepository;
     }
 
-    public List<Attendance> getTeamAttendance(
+    public List<AttendanceDTO> getTeamAttendance(
             String managerId,
-            List<Employee> employees) {
+            List<EmployeeEntity> employees) {
 
         if (managerId == null || managerId.isBlank()) {
-            throw new IllegalArgumentException("Manager ID is required");
+            throw new IllegalArgumentException(
+                    "Manager ID is required");
         }
 
         if (employees == null) {
-            throw new IllegalArgumentException("Employee list cannot be null");
+            throw new IllegalArgumentException(
+                    "Employee list cannot be null");
         }
 
         Set<String> teamEmployeeIds = employees.stream()
                 .filter(employee ->
                         managerId.equals(employee.getReportingManager()))
-                .map(Employee::getEmployeeId)
+                .map(EmployeeEntity::getEmployeeId)
                 .collect(Collectors.toSet());
 
         return attendanceRepository.findAll().stream()
                 .filter(attendance ->
                         teamEmployeeIds.contains(attendance.getEmployeeId()))
-                .collect(Collectors.toList());
+                .map(this::toDTO)
+                .toList();
+    }
+
+    private AttendanceDTO toDTO(AttendanceEntity entity) {
+        return new AttendanceDTO(
+                entity.getAttendanceId(),
+                entity.getEmployeeId(),
+                entity.getDate(),
+                entity.getCheckInTime(),
+                entity.getCheckOutTime(),
+                entity.getStatus()
+        );
     }
 }

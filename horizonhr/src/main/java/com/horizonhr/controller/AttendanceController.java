@@ -1,7 +1,8 @@
+
 package com.horizonhr.controller;
 
-import com.horizonhr.model.Attendance;
-import com.horizonhr.model.Employee;
+import com.horizonhr.dto.AttendanceDTO;
+import com.horizonhr.entity.EmployeeEntity;
 import com.horizonhr.repository.AttendanceRepository;
 import com.horizonhr.repository.EmployeeRepository;
 import com.horizonhr.service.AttendanceReportService;
@@ -28,14 +29,26 @@ public class AttendanceController {
     }
 
     @GetMapping
-    public List<Attendance> getAllAttendance() {
-        return attendanceRepository.findAll();
+    public List<AttendanceDTO> getAllAttendance() {
+        return attendanceRepository.findAll()
+                .stream()
+                .map(attendance -> new AttendanceDTO(
+                        attendance.getAttendanceId(),
+                        attendance.getEmployeeId(),
+                        attendance.getDate(),
+                        attendance.getCheckInTime(),
+                        attendance.getCheckOutTime(),
+                        attendance.getStatus()
+                ))
+                .toList();
     }
 
     @GetMapping("/team/{managerId}")
-    public List<Attendance> getTeamAttendance(
+    public List<AttendanceDTO> getTeamAttendance(
             @PathVariable String managerId) {
-        List<Employee> employees = employeeRepository.findAll();
+
+        List<EmployeeEntity> employees = employeeRepository.findAll();
+
         return reportService.getTeamAttendance(managerId, employees);
     }
 }

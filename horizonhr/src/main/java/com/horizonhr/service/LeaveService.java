@@ -1,10 +1,11 @@
+
 package com.horizonhr.service;
 
-import com.horizonhr.model.Employee;
-import com.horizonhr.model.LeaveRequest;
+import com.horizonhr.dto.LeaveRequestDTO;
+import com.horizonhr.entity.LeaveRequestEntity;
 import com.horizonhr.repository.EmployeeRepository;
 import com.horizonhr.repository.LeaveRequestRepository;
-import com.horizonhr.Stratergy.LeaveDayCalculator;
+import com.horizonhr.strategy.LeaveDayCalculator;
 
 import java.util.List;
 
@@ -14,40 +15,71 @@ public class LeaveService {
     private final LeaveRequestRepository leaveRequestRepository;
     private final LeaveDayCalculator leaveDayCalculator;
 
-    public LeaveService(EmployeeRepository employeeRepository,
-                        LeaveRequestRepository leaveRequestRepository,
-                        LeaveDayCalculator leaveDayCalculator) {
+    public LeaveService(
+            EmployeeRepository employeeRepository,
+            LeaveRequestRepository leaveRequestRepository,
+            LeaveDayCalculator leaveDayCalculator) {
         this.employeeRepository = employeeRepository;
         this.leaveRequestRepository = leaveRequestRepository;
         this.leaveDayCalculator = leaveDayCalculator;
     }
 
-    public LeaveRequest applyForLeave(LeaveRequest request) {
+    public LeaveRequestDTO applyForLeave(LeaveRequestDTO request) {
+
         if (request == null) {
-            throw new IllegalArgumentException("Leave request cannot be null");
+            throw new IllegalArgumentException(
+                    "Leave request cannot be null");
         }
 
-        Employee employee = employeeRepository
-                .findById(request.getEmployeeId())
+        employeeRepository.findById(request.employeeId())
                 .orElseThrow(() -> new IllegalArgumentException(
-                        "Employee not found: " + request.getEmployeeId()));
+                        "Employee not found: " + request.employeeId()));
 
-        if (leaveRequestRepository.existsById(request.getRequestId())) {
-            throw new IllegalArgumentException("Duplicate leave request ID");
+        if (leaveRequestRepository.existsById(request.requestId())) {
+            throw new IllegalArgumentException(
+                    "Duplicate leave request ID");
         }
 
         leaveDayCalculator.calculateDays(
-                request.getStartDate(), request.getEndDate());
+                request.startDate(), request.endDate());
 
-        return leaveRequestRepository.save(request);
+        LeaveRequestEntity entity = new LeaveRequestEntity(
+                request.requestId(),
+                request.employeeId(),
+                request.startDate(),
+                request.endDate(),
+                request.leaveType(),
+                request.status(),
+                request.reason()
+        );
+
+        LeaveRequestEntity saved =
+                leaveRequestRepository.save(entity);
+
+        return toDTO(saved);
     }
 
-    public List<LeaveRequest> getAllLeaveRequests() {
-        return leaveRequestRepository.findAll();
+    public List<LeaveRequestDTO> getAllLeaveRequests() {
+        return leaveRequestRepository.findAll()
+                .stream()
+                .map(this::toDTO)
+                .toList();
     }
 
-    public long calculateLeaveDays(LeaveRequest request) {
+    public long calculateLeaveDays(LeaveRequestDTO request) {
         return leaveDayCalculator.calculateDays(
-                request.getStartDate(), request.getEndDate());
+                request.startDate(), request.endDate());
+    }
+
+    private LeaveRequestDTO toDTO(LeaveRequestEntity entity) {
+        return new LeaveRequestDTO(
+                entity.getRequestId(),
+                entity.getEmployeeId(),
+                entity.getStartDate(),
+                entity.getEndDate(),
+                entity.getLeaveType(),
+                entity.getStatus(),
+                entity.getReason()
+        );
     }
 }
