@@ -1,64 +1,32 @@
-# Day 04 – HorizonHR
+
+# Day 4 - HorizonHR Leave Balance Debugging
 
 ## Objective
-Create model classes for the three core entities of the HorizonHR employee management system.
+Practise debugging a leave balance calculation in the
+HorizonHR business logic.
 
-## Tasks Completed
+## Concepts Practised
+- Breakpoints
+- Conditional breakpoints
+- Variable inspection
+- Watch expressions
+- Step Into and Step Over
+- Hot Code Replace
 
-### 1. Employee Model
-Created the `Employee` class to represent employee information.
+## Bug Scenario
+An employee has 12 leave days and requests 3 days.
+The expected remaining balance is 9, but the defective
+implementation returns 10.
 
-**Attributes:**
-- `employeeId`
-- `name`
-- `email`
-- `department`
-- `reportingManager`
-- `role`
+## Debugging Exercise
+1. Place a breakpoint inside deductLeave().
+2. Run LeaveBalanceDebugDemo in Debug mode.
+3. Inspect currentBalance and requestedDays.
+4. Add a watch expression for currentBalance.
+5. Step through the calculation.
+6. Identify and correct the deduction defect.
+7. Run the program again to verify the expected result.
 
-### 2. Attendance Model
-Created the `Attendance` class to represent employee attendance records.
-
-**Attributes:**
-- `attendanceId`
-- `employeeId`
-- `date`
-- `checkInTime`
-- `checkOutTime`
-- `status`
-
-**Java Time API:** Used `LocalDate` for attendance dates and `LocalTime` for check-in and check-out times.
-
-### 3. LeaveRequest Model
-Created the `LeaveRequest` class to represent employee leave applications.
-
-**Attributes:**
-- `requestId`
-- `employeeId`
-- `startDate`
-- `endDate`
-- `leaveType`
-- `status`
-- `reason`
-
-**Java Time API:** Used `LocalDate` to represent the leave start and end dates.
-
-## Concepts Learned
-- Java classes and objects
-- Encapsulation using private fields
-- Constructors for object initialization
-- Getter methods for accessing private fields
-- Using `java.time` classes for dates and times
-- Modeling real-world HR entities in Java
-
-## Build Verification
-Compiled the project using Maven:
-
-```bash
-./mvnw clean compile
-```
-
-**Expected result:** `BUILD SUCCESS`
-
-## Outcome
-Established the initial domain model for employee management, attendance tracking, and leave requests. These models will serve as the foundation for future HorizonHR business logic and service development.
+## Project Connection
+This represents debugging a leave balance calculation
+in HorizonHR's leave management functionality.
